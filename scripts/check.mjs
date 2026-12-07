@@ -32,7 +32,7 @@ const report = { files: [], errors: 0, warnings: 0 };
 
 for (const file of files) {
   const text = read(file); const errors = [], warnings = [];
-  const field = k => { const m = new RegExp(`^${k}:\\s*(.*)$`, 'm').exec(text); return (m?.[1] ?? '').trim(); };
+  const field = k => { const m = new RegExp(`^${k}:[ \\t]*(.*)$`, 'm').exec(text); return (m?.[1] ?? '').trim(); };
   // 1. Structure: the header, the prompt markers and the unchanged guardrail block.
   const head = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!head) errors.push('missing the --- header block');
@@ -81,7 +81,7 @@ for (const f of report.files) {
 // index.json is what tools that publish these prompts read.
 if (!base) {
   const index = report.files.filter(f => !f.errors.length).map(f => {
-    const text = read(f.file); const field = k => (new RegExp(`^${k}:\\s*(.*)$`, 'm').exec(text)?.[1] ?? '').trim();
+    const text = read(f.file); const field = k => (new RegExp(`^${k}:[ \\t]*(.*)$`, 'm').exec(text)?.[1] ?? '').trim();
     const raw = /<!-- prompt:start -->([\s\S]*?)<!-- guardrails:start v1 -->/.exec(text)?.[1] ?? '';
     return { id: field('id'), title: field('title'), category: field('category'), provider: field('provider'), goal: field('goal'), needs: field('needs'), agent: field('agent'), status: field('status'), tested: field('tested') || null, result: field('result') || null, file: f.file, prompt: raw.replace(/\s+/g, ' ').trim() };
   }).sort((a, b) => a.category.localeCompare(b.category) || a.id.localeCompare(b.id));
