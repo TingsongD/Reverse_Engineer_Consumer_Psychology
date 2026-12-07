@@ -1,0 +1,22 @@
+name: Check prompts
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: node scripts/check.mjs
+      - name: index.json is up to date
+        run: git diff --exit-code dist/index.json
+      - name: Changed prompt files pass the check
+        if: github.event_name == 'pull_request'
+        run: node scripts/check.mjs --base origin/${{ github.base_ref }}

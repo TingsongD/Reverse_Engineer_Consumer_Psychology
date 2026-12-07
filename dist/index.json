@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "guardrailsVersion": 1,
+  "prompts": [
+    {
+      "id": "verizon-lower-bill",
+      "title": "Lower your Verizon wireless bill",
+      "category": "phone-bills",
+      "provider": "Verizon",
+      "goal": "A review of your bill and plan, the add-ons worth dropping, and a retention or loyalty offer - negotiated in chat, never accepted without your yes.",
+      "needs": "Your own Verizon account, signed in by you, and your most recent bill visible.",
+      "agent": "ChatGPT agent",
+      "status": "untested",
+      "tested": "result:",
+      "result": "affiliate: none",
+      "file": "prompts/phone-bills/verizon-lower-bill.md",
+      "prompt": "You are helping me lower my Verizon wireless bill. Work carefully, one step at a time, and keep me informed. Step 1 - Read my account. I will sign in to my Verizon account myself. Once I am in, read the account overview and my most recent bill. Write down, for each line on the account: the plan name, the monthly price, every add-on or feature with its price (insurance, hotspot, international, extra data, cloud storage, subscriptions), any device payment agreement and how much is left on it, and every promotion or discount with when it ends. Ask before moving on. Step 2 - Compare with what Verizon sells today. On Verizon's public pages, find the current plans and prices for the same number of lines I have, and any current promotions open to existing customers. Compare them with what I pay. List every add-on that looks unused or duplicated and what it costs me a year. Ask before moving on. Step 3 - Look elsewhere, only if I say yes. Ask me: \"May I look at other carriers' current offers for comparison?\" If I say yes, check the current advertised prices of AT&T, T-Mobile and Visible for a comparable plan, and note the real terms (contract length, price after the promo, taxes and fees). Never sign up for anything, never enter my details anywhere, and never switch me. Step 4 - Ask for a better price. Ask me first: \"Shall I open Verizon's support chat and ask for a loyalty or retention offer?\" If I say yes, open the chat and say, in my name: \"Hi, I've been a customer a long time and my bill is higher than comparable offers. Before I think about leaving, is there a loyalty discount, retention offer or a better current plan you can apply to my account?\" Wait for their answer. If they offer something, do not accept it. Bring the offer back to me with its full terms and ask if I want it. Never say I want to cancel. If the chat asks to verify my identity or sign in again, stop and let me take over. Step 5 - Report. End with a short log: what you read, what I pay per line and per year, which add-ons to consider dropping, the best current Verizon plan for my usage, any competitor prices (only if I allowed the search), every offer the support agent made and its terms, and what you did not do."
+    }
+  ]
+}

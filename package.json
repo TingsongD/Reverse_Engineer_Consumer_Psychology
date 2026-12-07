@@ -1,0 +1,9 @@
+{
+  "name": "reverse-engineer-consumer-psychology",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
